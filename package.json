@@ -1,0 +1,49 @@
+{
+  "name": "@huakunshen/ocusage",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "CLI tool to display per-session token usage statistics from OpenCode.",
+  "author": "Huakun Shen <huakun.shen@outlook.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/huakunshen/ocusage#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huakunshen/ocusage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/huakunshen/ocusage/issues"
+  },
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "bin": {
+    "ocusage": "./dist/index.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "bumpp": "^10.3.2",
+    "tsdown": "^0.18.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  },
+  "dependencies": {
+    "@opencode-ai/sdk": "^1.1.44",
+    "chalk": "^5.6.2",
+    "citty": "^0.2.0",
+    "cli-table3": "^0.6.5"
+  }
+}
